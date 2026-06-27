@@ -1,0 +1,46 @@
+$ py -3 java_capa.py ./decompiled --evidence --imports
+
+# Real output from a STRRAT sample (class names are obfuscated by the malware;
+# capability tags and evidence are produced by java_capa). Truncated for brevity.
+
+== SUMMARY ==  classes scanned: 66 | with >=1 capability: 43 | capabilities seen: 40
+
+== CLASS -> CAPABILITIES ==
+
+lhIqvllkbYUmeGjlvvyWp.java  [15 cap]
+  - c2/http   [api] lhIqvllkbYUmeGjlvvyWp.java:27 ('HttpURLConnection')
+  - c2/raw-socket   [api] lhIqvllkbYUmeGjlvvyWp.java:28 ('java.net.Socket')
+  - c2/reverse-shell   [api] lhIqvllkbYUmeGjlvvyWp.java:132 ('redirectErrorStream')
+  - crypto/encoding   [api] lhIqvllkbYUmeGjlvvyWp.java:8 ('DatatypeConverter')
+  - discovery/geo-ip-lookup   [str] lhIqvllkbYUmeGjlvvyWp.java:178 ('ip-api.com')
+  - discovery/security-product   [str] lhIqvllkbYUmeGjlvvyWp.java:247 ('antivirusproduct')
+  - discovery/system-info   [str] lhIqvllkbYUmeGjlvvyWp.java:232 ('wmic')
+  - download/ingress-tool   [api] lhIqvllkbYUmeGjlvvyWp.java:27 ('HttpURLConnection')
+  - evasion/self-delete   [str] lhIqvllkbYUmeGjlvvyWp.java:159 ('ping localhost -n 6 > nul && del ')
+  - evasion/timing-sleep   [api] lhIqvllkbYUmeGjlvvyWp.java:116 ('Thread.sleep')
+  - execution/command-shell   [api] lhIqvllkbYUmeGjlvvyWp.java:150 ('getRuntime().exec')
+  - native/jna-winapi   [api] lhIqvllkbYUmeGjlvvyWp.java:5 ('com.sun.jna')
+  - persistence/registry-run   [str] lhIqvllkbYUmeGjlvvyWp.java:87 ('CurrentVersion\\Run')
+  - persistence/scheduled-task   [str] lhIqvllkbYUmeGjlvvyWp.java:150 ('schtasks')
+  - privilege/uac-bypass   [str] lhIqvllkbYUmeGjlvvyWp.java:130 ('runAs')
+    imports: com.sun.jna.Native, com.sun.jna.platform.win32.Shell32, java.net.HttpURLConnection, java.net.Socket, java.net.URL
+
+wIGKromXnDeKXQqXvHFQA.java  [14 cap]
+  - c2/raw-socket   [api] wIGKromXnDeKXQqXvHFQA.java:49 ('java.net.Socket')
+  - c2/reverse-shell   [str] wIGKromXnDeKXQqXvHFQA.java:131 ('powershell.exe", "-')
+  - collection/remote-desktop   [api] wIGKromXnDeKXQqXvHFQA.java:301 ('.mouseMove(')
+  - collection/screen-capture   [api] wIGKromXnDeKXQqXvHFQA.java:39 ('java.awt.Robot')
+  - creds/email-clients   [str] wIGKromXnDeKXQqXvHFQA.java:208 ('Thunderbird')
+  - crypto/encoding   [api] wIGKromXnDeKXQqXvHFQA.java:8 ('DatatypeConverter')
+  - download/ingress-tool   [api] wIGKromXnDeKXQqXvHFQA.java:418 ('openStream')
+  - evasion/anti-idle-mouse   [api] wIGKromXnDeKXQqXvHFQA.java:37 ('MouseInfo')
+  - evasion/timing-sleep   [api] wIGKromXnDeKXQqXvHFQA.java:105 ('Thread.sleep')
+  - execution/command-shell   [api] wIGKromXnDeKXQqXvHFQA.java:94 ('getRuntime().exec')
+  - execution/scripting   [str] wIGKromXnDeKXQqXvHFQA.java:116 ('wscript')
+  - file-operations   [api] wIGKromXnDeKXQqXvHFQA.java:43 ('FileOutputStream')
+  - impact/ransomware   [str] wIGKromXnDeKXQqXvHFQA.java:259 ('rw-encrypt')
+  - native/jna-winapi   [api] wIGKromXnDeKXQqXvHFQA.java:5 ('com.sun.jna')
+    imports: com.sun.jna.Native, java.awt.MouseInfo, java.awt.Robot, java.net.Socket, java.net.URL
+
+== CAPABILITY -> CLASSES ==
+(… capability -> classes index follows …)
